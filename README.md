@@ -1,237 +1,315 @@
-# Agent Coordination and Decision Engine
+# Agentic SOC Engine – AI-Powered Security Operations Platform
 
-## AI Education & Career Guidance Assistant
+## AI-Powered Cybersecurity & Security Operations Platform
 
-An AI-powered education and career guidance platform that helps students analyze their academic profiles, understand their skills, explore suitable careers, discover relevant colleges, and access personalized career roadmaps.
+An AI-powered Security Operations Center (SOC) platform designed to assist organisations in analysing security alerts, investigating suspicious activities, assessing security risks, and managing security incidents through coordinated AI agents and intelligent tool execution.
 
-The platform integrates a Streamlit student application, FastAPI backend, specialized AI agents, tool execution, data storage, and a college administration dashboard into one project.
+The platform integrates a Streamlit security dashboard, FastAPI backend, specialized AI agents, security analysis tools, investigation workflows, SQLite-based memory, and a human approval mechanism into one project.
 
-##  Core Capabilities
+## Core Capabilities
 
-- **Student Login:** Provides the entry point for students to access the application.
-- **Profile Analysis:** Analyzes student-provided academic details, skills, and career interests.
-- **AI Assistant Chatbot:** Supports student questions about education, studies, skills, and career opportunities.
-- **Career Analytics:** Helps students understand skill alignment with potential career paths.
-- **Career Guidance:** Provides career suggestions and recommended learning priorities.
-- **College Recommendations:** Helps students explore colleges and programmes using available catalogue information.
-- **Personalized Career Roadmap:** Provides roadmap previews and a purchase/unlock flow for full roadmap access.
-- **College Admin Dashboard:** Supports college catalogue management through the existing administration interface.
-- **Multi-Agent Workflow:** Organizes planning, research, analysis, and decision-making tasks.
-- **API and Monitoring:** Provides backend endpoints and supporting monitoring capabilities.
+- **AI Security Assistant:** Provides a chatbot interface for security-related questions and investigation support.
+- **Security Alert Analysis:** Analyses security alerts and identifies potentially suspicious activities.
+- **Login Activity Analysis:** Examines login activity for unusual or suspicious behaviour.
+- **Email Analysis:** Analyses suspicious emails and identifies potential phishing indicators.
+- **File Security Analysis:** Supports security analysis of submitted file information.
+- **Threat Intelligence:** Checks available threat indicators against suspicious activity.
+- **Risk Assessment:** Evaluates investigation findings and assigns risk levels.
+- **Incident Management:** Stores and retrieves investigation records.
+- **Human Approval:** Requires human approval before proceeding with supported response actions.
+- **Incident Reporting:** Generates structured incident reports based on investigation findings.
+- **Investigation History:** Maintains investigation information using SQLite-based memory.
+- **Multi-Agent Workflow:** Coordinates seven specialized agents to process security investigations.
+- **API and Monitoring:** Provides FastAPI endpoints for supported investigation, incident, monitoring, chat, and notification operations.
 
-The roadmap purchase uses a simulated ₹150 academic project payment flow; it is not represented as a live payment gateway.
+The current implementation uses synthetic security events and local investigation workflows. It is an academic project prototype, not a production real-time SOC monitoring system.
 
-##  System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
-    A[Student Login] --> B[Student Profile]
-    B --> C[Profile Analysis]
-    C --> D[AI Assistant Chatbot]
+    A[Security Event] --> B[Streamlit SOC Dashboard]
+    B --> C[Sentinel AI Assistant]
+    C --> D[Coordinator Agent]
 
-    D --> E[Request Routing]
-    E --> F[Study and General Requests]
-    E --> G[Career and Profile Requests]
+    D --> E[Security Triage Agent]
+    E --> F[Threat Intelligence Agent]
+    F --> G[Security Investigation Agent]
+    G --> H[Risk Assessment Agent]
+    H --> I[Security Decision Agent]
 
-    F --> H[Tool Selection and Execution]
-    G --> I[Planner Agent]
-    I --> J[Research Agent]
-    J --> K[Analysis Agent]
-    K --> L[Decision Agent]
+    I --> J{Human Approval Required?}
 
-    H --> M[Response Generation]
-    L --> N[Career and College Recommendations]
-    N --> O[Career Guidance]
-    N --> P[Roadmap Preview]
-    P --> Q[Simulated Purchase and Unlock]
-    Q --> R[Full Roadmap Access]
-    O --> M
-    R --> M
+    J -->|Approved| K[Incident Response & Reporting Agent]
+    J -->|Rejected| L[Investigation Closed]
 
-    S[College Admin Dashboard] --> T[College Catalogue Database]
-    U[Student Data Database] --- C
-    V[FastAPI Backend] --- E
-    V --- H
-    V --- I
+    K --> M[Incident Storage]
+    K --> N[Notification]
+    K --> O[Incident Report]
+
+    P[Security Tool Registry] --- D
+    P --- E
+    P --- F
+    P --- G
+    P --- H
+
+    Q[SQLite Memory] --- M
+    R[FastAPI Backend] --- D
+    R --- C
+    R --- M
 ```
 
 ### Workflow Explanation
 
-1. **Student access:** The student opens the application and provides relevant profile information.
-2. **Profile analysis:** The application evaluates the available academic details, skills, and career interests.
-3. **Question processing:** The AI assistant receives student questions and routes supported requests through the appropriate backend workflow.
-4. **Agent coordination:** Planning, research, analysis, and decision components process requests according to the implemented workflow.
-5. **Recommendations:** The application presents relevant career guidance and college information.
-6. **Roadmap access:** Students can preview the roadmap and use the simulated purchase/unlock flow for full access.
-7. **Administration:** The college administration interface manages catalogue information separately from student data.
+1. **Security event input:** The application receives a supported security event, such as suspicious login activity, an email, a file, or a security alert.
+2. **Request processing:** The AI assistant and Coordinator Agent process the request and identify the appropriate investigation workflow.
+3. **Security triage:** The Security Triage Agent evaluates and classifies the available event information.
+4. **Threat intelligence:** The Threat Intelligence Agent checks available threat indicators.
+5. **Investigation:** The Security Investigation Agent gathers and evaluates relevant evidence using registered tools.
+6. **Risk assessment:** The Risk Assessment Agent evaluates findings and determines the risk level.
+7. **Security decision:** The Security Decision Agent formulates a recommended action.
+8. **Human approval:** The proposed response is presented for human approval or rejection.
+9. **Incident response:** When approved, the Incident Response & Reporting Agent handles supported response and reporting operations.
+10. **Memory and reporting:** Investigation information is stored and can be retrieved for history and reporting.
 
-##  Multi-Agent Architecture
+## Multi-Agent Architecture
 
-| Component | Responsibility |
+| Agent | Responsibility |
 |---|---|
-| Planner Agent | Organizes incoming requests and identifies the appropriate workflow. |
-| Research Agent | Retrieves relevant information from available sources. |
-| Analysis Agent | Evaluates retrieved information and develops structured findings. |
-| Decision Agent | Formulates recommendations and next steps. |
-| Business Coordinator | Coordinates supported business-oriented workflow operations. |
-| Response Generator | Formats workflow results into responses. |
+| Coordinator Agent | Coordinates security investigation workflows and tool execution. |
+| Security Triage Agent | Classifies incoming security events and identifies investigation priorities. |
+| Threat Intelligence Agent | Checks available threat indicators and related information. |
+| Security Investigation Agent | Investigates suspicious activities and collects supporting evidence. |
+| Risk Assessment Agent | Evaluates findings and determines security risk levels. |
+| Security Decision Agent | Analyses investigation results and recommends response decisions. |
+| Incident Response & Reporting Agent | Handles supported response operations and generates incident reports. |
 
-The agents operate within the backend workflow. Students use the integrated assistant rather than needing separate chat interfaces for individual agents.
+The agents operate within the coordinated LangGraph investigation workflow. The application provides an integrated assistant and dashboard rather than requiring separate interfaces for individual agents.
 
-##  Integrated Tools
+## Integrated Tools
 
 | Tool | Purpose |
 |---|---|
-| `data_retrieval` | Retrieves information from supported data sources. |
-| `study_planner` | Supports structured study planning. |
-| `calculation` | Executes supported calculation tasks. |
-| Tool Registry | Maintains the registered tools available to the application. |
-| Tool Selector | Supports selecting tools for relevant requests. |
+| `analyze_security_alert` | Analyses security alerts and identifies suspicious indicators. |
+| `analyze_login_activity` | Examines login activity for unusual behaviour. |
+| `analyze_email` | Analyses suspicious emails and potential phishing indicators. |
+| `check_threat_intelligence` | Checks available threat intelligence indicators. |
+| `retrieve_security_logs` | Retrieves available security log information. |
+| `analyze_file` | Performs supported file security analysis. |
+| `score_risk` | Calculates and evaluates security risk. |
+| `store_incident` | Stores investigation and incident information. |
+| `retrieve_incidents` | Retrieves previously stored incident records. |
+| `create_notification` | Creates notification requests. |
+| `generate_incident_report` | Generates structured incident reports. |
+| `execute_security_workflow` | Executes supported security workflow operations. |
 
-Other supporting components handle API execution, career workflows, memory, monitoring, and roadmap-related operations where implemented.
+The Tool Registry maintains the registered tools available to the Coordinator Agent. These tools support investigation, analysis, risk assessment, incident management, notification, and reporting operations.
 
-##  Milestone & Requirements Verification
+## Milestone & Requirements Verification
 
 ### Milestone 1 — Agent Environment Setup & Foundation Development
 
 **Work completed / project components:**
 
-- Established the Python-based application structure.
-- Developed the Streamlit application foundation.
-- Set up backend and agent-related modules.
-- Established the foundation for AI-assisted student interaction.
+- Established the Python-based project structure.
+- Configured the project environment and dependencies.
+- Integrated Groq API connectivity for AI-assisted functionality.
+- Developed the initial Streamlit application foundation.
+- Established the foundational Coordinator Agent and security analysis tools.
+- Created synthetic security data for investigation workflows.
 
-**Evidence:** `website/app.py`, `enterprise-ai-agent-engine/api/main.py`, and the agent modules.
+**Evidence:** `src/agentic_soc_engine/`, `config.py`, `llm.py`, `ui/app.py`, and the initial agent and tool modules.
 
 ### Milestone 2 — Tool Integration & Intelligent Action Execution
 
 **Work completed / project components:**
 
-- Developed a tool registry and tool selection components.
-- Integrated study planning, data retrieval, and calculation tools.
-- Added backend endpoints for supported workflow and tool execution.
-- Established tool-based request processing.
+- Developed a centralized security Tool Registry.
+- Integrated security alert analysis.
+- Added suspicious email and login activity analysis.
+- Integrated threat intelligence checking.
+- Expanded the system with file analysis and security log retrieval.
+- Added risk scoring, incident storage, and incident retrieval.
+- Integrated notification, reporting, and workflow execution tools.
+- Added automated tests for supported tool functionality.
 
-**Evidence:** `enterprise-ai-agent-engine/tools/`, `enterprise-ai-agent-engine/api/main.py`, and `enterprise-ai-agent-engine/workflows/workflow_v2.py`.
+**Evidence:** `src/agentic_soc_engine/tools/`, `agents/coordinator.py`, and the tool-related test modules.
 
 ### Milestone 3 — Agent Coordination & Memory Management
 
 **Work completed / project components:**
 
-- Developed specialized planning, research, analysis, and decision components.
-- Organized multi-agent workflow execution.
-- Added memory-related components for supported context and persistence requirements.
-- Connected agent workflow functionality with education and career guidance use cases.
+- Developed seven specialized security agent roles.
+- Implemented coordinated security investigation workflows using LangGraph.
+- Added typed investigation state management.
+- Integrated short-term investigation state handling.
+- Implemented SQLite-based memory for supported investigation persistence and retrieval.
+- Added investigation evidence, risk assessment, decision-making, and approval routing.
+- Integrated human approval before supported response actions.
 
-**Evidence:** `enterprise-ai-agent-engine/agents/`, `enterprise-ai-agent-engine/workflows/workflow_v3.py`, and `enterprise-ai-agent-engine/memory_store.py`.
+**Evidence:** `src/agentic_soc_engine/agents/`, `workflows/security_investigation_graph.py`, `memory/investigation_state.py`, and `memory/sqlite_memory.py`.
 
 ### Milestone 4 — Workflow Automation & Decision Intelligence + Enterprise API, Dashboard & Deployment
 
 **Work completed / project components:**
 
-- Developed career guidance and roadmap-related application functionality.
-- Added college administration dashboard components.
-- Provided FastAPI endpoints for supported backend operations.
-- Included monitoring and payment-flow components.
-- Prepared project documentation, evaluation materials, and submission checks.
+- Developed the security investigation and response workflow.
+- Added human approval and rejection handling.
+- Integrated incident reporting and notification request functionality.
+- Developed FastAPI endpoints for supported chat, investigation, incident, monitoring, and notification operations.
+- Added investigation history and dashboard components.
+- Integrated agent activity and investigation evidence views.
+- Established API middleware and request validation components.
+- Added automated testing and project verification.
 
-**Evidence:** `enterprise-ai-agent-engine/api/main.py`, `enterprise-ai-agent-engine/college_admin_dashboard.py`, `enterprise-ai-agent-engine/college_dashboard.py`, and `enterprise-ai-agent-engine/monitoring.py`.
+**Evidence:** `src/agentic_soc_engine/api/`, `src/agentic_soc_engine/ui/`, `src/agentic_soc_engine/workflows/`, and `src/agentic_soc_engine/memory/`.
 
-**Testing Status:** The project previously passed 18 automated tests with 0 failures. Two deprecation warnings were reported. These results confirm that the tested cases passed; they do not independently verify every end-to-end application flow or cloud deployment.
+**Testing Status:** Automated tests have been developed and executed throughout the project milestones. Record the latest actual test results before final submission. Passing tests verify the tested cases and do not independently establish production readiness or live enterprise monitoring.
 
-##  Technology Stack
+## Technology Stack
 
 | Layer | Technology |
 |---|---|
 | Frontend | Streamlit |
 | Backend | Python, FastAPI, Uvicorn |
-| Agent workflows | Existing agent modules and workflow components |
-| Tool integration | Python-based tool registry and selector |
-| Data storage | SQLite |
-| Student data | `student_data.db` |
-| College catalogue | `college_admin.db` |
+| AI Model Integration | Groq API |
+| Agent Framework | LangChain |
+| Multi-Agent Workflow | LangGraph |
+| Tool Integration | Python-based Tool Registry |
+| Data Storage | SQLite |
+| Data Validation | Pydantic |
 | Testing | Pytest |
-| Development | Python virtual environment, PowerShell, Git |
+| Development | Python Virtual Environment, PowerShell, VS Code |
+| Version Control | Git and GitHub |
 
-##  Repository Structure
+## Repository Structure
 
 ```text
-AI-Education-Assistant/
+Agentic-SOC-Engine/
+│
 ├── README.md
-├── website/
-│   ├── app.py
-│   └── shared_database.py
+├── pyproject.toml
+├── requirements.txt
+├── .env.example
 │
-├── enterprise-ai-agent-engine/
-│   ├── api/
-│   │   └── main.py
-│   ├── agents/
-│   │   ├── business_access_agent.py
-│   │   ├── business_coordinator_agent.py
-│   │   └── response_generator.py
-│   ├── tools/
-│   │   ├── study_planner_tool.py
-│   │   ├── tool_registry.py
-│   │   └── tool_selector.py
-│   ├── workflows/
-│   │   ├── workflow_v2.py
-│   │   └── workflow_v3.py
-│   ├── college_admin_dashboard.py
-│   ├── college_dashboard.py
-│   ├── memory_store.py
-│   ├── monitoring.py
-│   ├── payment_verification.py
-│   ├── PROJECT_USAGE_GUIDE.md
-│   ├── MILESTONE_3_4.md
-│   ├── EVALUATION_REPORT.md
-│   └── SUBMISSION_CHECKLIST.md
+├── src/
+│   └── agentic_soc_engine/
+│       │
+│       ├── agents/
+│       │   ├── base.py
+│       │   ├── coordinator.py
+│       │   ├── decision.py
+│       │   ├── investigation.py
+│       │   ├── response_reporting.py
+│       │   ├── risk_assessment.py
+│       │   ├── threat_intelligence.py
+│       │   └── triage.py
+│       │
+│       ├── api/
+│       │   ├── app.py
+│       │   ├── dependencies.py
+│       │   ├── middleware.py
+│       │   ├── schemas.py
+│       │   └── routes/
+│       │       ├── chat.py
+│       │       ├── incidents.py
+│       │       ├── investigations.py
+│       │       ├── monitoring.py
+│       │       └── notifications.py
+│       │
+│       ├── tools/
+│       │   ├── alert_analysis.py
+│       │   ├── email_analysis.py
+│       │   ├── file_analysis.py
+│       │   ├── incident_report.py
+│       │   ├── incident_retrieval.py
+│       │   ├── incident_storage.py
+│       │   ├── login_analysis.py
+│       │   ├── notification.py
+│       │   ├── registry.py
+│       │   ├── risk_scoring.py
+│       │   ├── security_log_retrieval.py
+│       │   ├── threat_intelligence.py
+│       │   └── workflow_execution.py
+│       │
+│       ├── workflows/
+│       │   ├── chat_graph.py
+│       │   └── security_investigation_graph.py
+│       │
+│       ├── memory/
+│       │   ├── investigation_state.py
+│       │   └── sqlite_memory.py
+│       │
+│       ├── ui/
+│       │   ├── app.py
+│       │   ├── conversation.py
+│       │   ├── platform_session.py
+│       │   └── platform_views.py
+│       │
+│       └── data/
+│           ├── synthetic_security_logs.json
+│           └── synthetic_threat_indicators.json
 │
-└── Supporting modules, tests,
-    configuration, and data files
+└── tests/
+    └── Supporting automated test modules
 ```
 
-**Database separation:** `student_data.db` and `college_admin.db` serve separate purposes and must remain separate. Existing catalogue entries and student records must be preserved.
+The repository structure above represents the main project modules. Additional configuration, test, and supporting files may also be present.
 
-##  Local Setup & Quick Start
+## Local Setup & Quick Start
 
-### 1. Open the project
+### 1. Clone the repository
 
 ```powershell
-cd "C:\Users\Madhu Kiran\AI Assistance Project\AI-Education-Assistant"
+git clone https://github.com/Madhukiran098/agentic-soc-engine.git
+cd Agentic-SOC-Engine
 ```
 
-### 2. Activate the existing virtual environment
+### 2. Create a virtual environment
+
+```powershell
+python -m venv .venv
+```
+
+### 3. Activate the virtual environment
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Start the backend
-
-Open a terminal:
+### 4. Install dependencies
 
 ```powershell
-cd "C:\Users\Madhu Kiran\AI Assistance Project\AI-Education-Assistant\enterprise-ai-agent-engine"
-python -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8002
+python -m pip install -r requirements.txt
 ```
 
-### 4. Start the Streamlit application
+### 5. Configure environment variables
 
-Open a second terminal:
+Create a `.env` file using `.env.example` as a reference and provide the required Groq API configuration.
+
+Keep API keys and other secrets private. Never commit your `.env` file to GitHub.
+
+### 6. Start the Streamlit application
 
 ```powershell
-cd "C:\Users\Madhu Kiran\AI Assistance Project\AI-Education-Assistant"
-.\.venv\Scripts\Activate.ps1
-python -m streamlit run website/app.py --server.port 8501
+python -m streamlit run src/agentic_soc_engine/ui/app.py
 ```
 
-Open `http://localhost:8501` in your browser.
+Open the application in your browser:
 
-Use the existing project configuration and installed dependencies. If the application uses different startup settings, follow its current configuration.
+`http://localhost:8501`
 
-##  Testing and Verification
+### 7. Access the FastAPI backend
 
-Run the available tests from the appropriate project directory:
+When the API server is configured and running, its interactive documentation is available at:
+
+`http://127.0.0.1:8000/docs`
+
+Use the actual API startup configuration provided by the project.
+
+## Testing and Verification
+
+Run the available automated tests from the project root:
 
 ```powershell
 python -m pytest -v
@@ -239,33 +317,49 @@ python -m pytest -v
 
 Verify the following before final submission:
 
-- Student login and profile analysis.
-- AI assistant responses to career-related questions.
-- Career analytics and guidance.
-- College recommendations.
-- Roadmap preview and simulated purchase/unlock flow.
-- College catalogue management.
-- Supported backend API endpoints.
-- Preservation of existing database records.
+- Streamlit application startup.
+- AI assistant interaction.
+- Security alert analysis.
+- Suspicious email analysis.
+- Login activity analysis.
+- File security analysis.
+- Threat intelligence checking.
+- Security risk assessment.
+- Multi-agent investigation workflow.
+- Investigation state and memory management.
+- Human approval and rejection handling.
+- Incident storage and retrieval.
+- Notification request functionality.
+- Incident report generation.
+- Supported FastAPI endpoints.
 
 Report the actual test results obtained during verification.
 
-##  Data and Payment Safety
+## Security and Data Safety
 
-- Keep `student_data.db` and `college_admin.db` separate.
-- Do not seed or overwrite the existing college catalogue without authorization.
-- Preserve existing student and payment-related records.
-- Describe the ₹150 purchase as a simulated academic project flow.
-- Do not claim production payment processing or cloud deployment unless independently verified.
+- Keep Groq API keys and environment secrets private.
+- Use `.env` for local configuration and exclude it from version control.
+- The current project uses synthetic security events and threat indicators.
+- Do not represent synthetic data as real organisational security telemetry.
+- Human approval is required before supported response actions.
+- Rejecting an investigation response should not trigger the approved response workflow.
+- Preserve investigation records and existing SQLite data.
+- Do not claim production real-time monitoring, live threat intelligence integrations, or automatic enterprise remediation unless those capabilities are independently implemented and verified.
 
-##  Project Documentation
+## Project Documentation
 
 - `README.md` — project overview, architecture, milestones, and setup.
-- `PROJECT_USAGE_GUIDE.md` — application usage and demonstration instructions.
-- `MILESTONE_3_4.md` — milestone-related documentation.
-- `EVALUATION_REPORT.md` — recorded evaluation information.
-- `SUBMISSION_CHECKLIST.md` — submission verification checklist.
+- `pyproject.toml` — project configuration and development dependencies.
+- `requirements.txt` — Python dependencies.
+- `.env.example` — example environment configuration.
+- `src/agentic_soc_engine/agents/` — specialized AI agent modules.
+- `src/agentic_soc_engine/tools/` — security tools and tool registry.
+- `src/agentic_soc_engine/workflows/` — chat and security investigation workflows.
+- `src/agentic_soc_engine/memory/` — investigation state and SQLite memory.
+- `src/agentic_soc_engine/api/` — FastAPI application and API routes.
+- `src/agentic_soc_engine/ui/` — Streamlit application and dashboard components.
+- `src/agentic_soc_engine/data/` — synthetic security logs and threat indicators.
 
-##  Project Objective
+## Project Objective
 
-To develop an AI-powered education and career guidance platform that combines specialized AI agents, intelligent tool execution, student profile analysis, career decision support, college recommendations, and personalized roadmap access in one integrated application. The system aims to help students make informed academic and career decisions while providing a dedicated interface for college catalogue administration.
+To develop an AI-powered Security Operations Center platform that combines multiple specialized AI agents, intelligent security tools, investigation workflows, risk assessment, human approval, and incident reporting into one integrated application. The system aims to assist security teams in understanding suspicious activities, evaluating potential threats, and making informed security decisions through coordinated AI-assisted investigation and human oversight.
